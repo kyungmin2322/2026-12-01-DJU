@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 채우기: 탭 제목과 공유 설명 -->
+  <title>갱민 · 포트폴리오</title>
+  <meta name="description" content="게임개발자">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- 왼쪽: 스크롤해도 고정되는 프로필 -->
+    <aside class="side">
+      <div class="side-top">
+        <!-- 채우기: 이름, 전공·관심 분야, 한 줄 소개 -->
+        <h1>갱민</h1>
+        <p class="field">컴퓨터공학, 비즈니스 일본어</p>
+        <p class="lead">게임개발자</p>
+        <nav class="toc" aria-label="섹션 이동">
+          <a href="#about" data-spy>소개</a>
+          <a href="#skills" data-spy>기술·도구</a>
+          <a href="#projects" data-spy>프로젝트</a>
+          <a href="#contact" data-spy>연락처</a>
+        </nav>
+      </div>
+      <div class="side-bottom">
+        <!-- 채우기: 없는 항목은 줄째로 지우세요 -->
+        <a href="https://github.com/kyungmin2322">GitHub</a>
+        <a href="mailto:kyungmin2322@gmail.com">이메일</a>
+        <button type="button" data-mode-toggle aria-label="밝은 화면과 어두운 화면 전환">화면 전환</button>
+      </div>
+    </aside>
+
+    <!-- 오른쪽: 내용 -->
+    <main class="content">
+      <section id="about">
+        <h2>소개</h2>
+        <!-- 채우기: 내가 준 정보로 2~3문장 -->
+        <p class="prose">컴퓨터공학과 비즈니스 일본어에 관심이 있는 게임개발자 갱민이에요. 졸업작품으로 3D 생존 크래프팅 게임 Out Post를 만들며 맵과 NPC를 맡았어요. 지금은 Unreal을 배우고 있어요.</p>
+      </section>
+
+      <section id="skills">
+        <h2>기술·도구</h2>
+        <div class="skill-cols">
+          <div>
+            <h3>써 본 것</h3>
+            <ul class="pills">
+              <li>Claude Code</li>
+              <li>Git</li>
+              <li>GitHub Pages</li>
+              <!-- 채우기: 써 본 도구를 한 줄씩 추가 -->
+              <li>엑셀</li>
+              <li>파이썬</li>
+              <li>피그마</li>
+              <li>C#</li>
+              <li>Unity</li>
+            </ul>
+          </div>
+          <div>
+            <h3>배우는 중</h3>
+            <ul class="pills learning">
+              <!-- 채우기: 배우는 중인 도구를 한 줄씩 추가 -->
+              <li>Unreal</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>프로젝트</h2>
+        <div class="projects">
+          <!-- 프로젝트 카드 시작: 이 블록을 복사해 아래에 붙이면 카드가 추가됩니다 -->
+          <article class="project">
+            <span class="period">2026</span>
+            <div>
+              <h3><a href="./">포트폴리오 사이트</a></h3>
+              <p>Claude Code로 AI와 함께 만들고 GitHub Pages로 배포한 내 포트폴리오 사이트예요.</p>
+              <p class="role">내 역할 · 기획, 내용 작성, 배포</p>
+              <ul class="pills small"><li>Claude Code</li><li>Git</li><li>GitHub Pages</li></ul>
+            </div>
+          </article>
+          <!-- 프로젝트 카드 끝 -->
+
+          <!-- 프로젝트 카드 시작 -->
+          <article class="project">
+            <span class="period">2026</span>
+            <div>
+              <!-- 링크가 없으면 <a> 태그를 지우고 제목만 남기세요 -->
+              <h3><a href="https://github.com/Lee-GunHo/OutPost">Out Post</a></h3>
+              <p>졸업작품으로 만든 3D 생존 크래프팅 게임이에요. 완성해서 졸업작품 발표회까지 진행했고, 논문을 작성 중이에요.</p>
+              <p class="role">내 역할 · 맵과 NPC 전반</p>
+              <ul class="pills small"><li>Unity</li><li>C#</li></ul>
+            </div>
+          </article>
+          <!-- 프로젝트 카드 끝 -->
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>연락처</h2>
+        <p class="prose">편하게 연락 주세요.</p>
+        <ul class="contact">
+          <!-- 채우기: 없는 항목은 줄째로 지우세요 -->
+          <li><span>GitHub</span><a href="https://github.com/kyungmin2322">https://github.com/kyungmin2322</a></li>
+          <li><span>이메일</span><a href="mailto:kyungmin2322@gmail.com">kyungmin2322@gmail.com</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
