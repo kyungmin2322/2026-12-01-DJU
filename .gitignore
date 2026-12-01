@@ -1,4 +1,5 @@
 # 비밀 값 (Webhook 주소 등)
+env
 .env
 .env.*
 !.env.example

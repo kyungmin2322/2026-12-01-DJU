@@ -1,0 +1,48 @@
+# 저장소의 collected.json을 Discord로 보내는 워크플로 (수동 실행 전용, 수집은 하지 않음)
+name: Discord 알림
+
+on:
+  workflow_dispatch:
+
+# 최소 권한: 저장소 읽기만 허용
+permissions:
+  contents: read
+
+# 동시에 여러 번 실행해도 한 번에 하나씩 처리
+concurrency:
+  group: discord-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    name: collected.json 전송
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+      PYTHONUNBUFFERED: "1" # 로그가 실행 순서대로 보이게 함
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Python 3.12 준비
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 라이브러리 설치
+        run: python -m pip install -r requirements.txt
+
+      - name: Discord로 전송
+        env:
+          # Secret은 이 단계에만 전달 (로그에는 가려져서 표시됨)
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        # 입력을 기다리지 않도록 표준 입력을 닫고 실행
+        run: python discord_bot.py --send < /dev/null
+
+      - name: 실패 안내
+        if: failure()
+        run: |
+          echo "::error::실행이 실패했습니다. 위 단계의 로그를 확인하세요. Webhook 오류라면 Settings > Secrets and variables > Actions의 DISCORD_WEBHOOK_URL을 확인하세요. 다시 실행하기 전에 Discord 채널에 메시지가 이미 왔는지 확인하세요."
